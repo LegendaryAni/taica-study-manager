@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>學習待辦管理｜AI 讀書拆解</title>
+  <meta name="description" content="記錄作業、考試與個人事項，查看完成進度，並用生成式 AI 把考試目標拆成每天的讀書待辦。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>學習待辦管理</h1>
+      <p class="lead">記下作業、考試和個人事項，或讓 AI 幫你把大目標拆成每天做得完的小任務。</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel progress-panel" aria-labelledby="progress-title">
+      <div class="progress-head">
+        <h2 id="progress-title">完成進度</h2>
+        <p class="progress-number"><span id="progress-percent">0</span>%</p>
+      </div>
+      <div class="progress-track" role="progressbar" aria-labelledby="progress-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-detail" id="progress-detail">還沒有任務</p>
+      <ul class="category-stats" id="category-stats"></ul>
+    </section>
+
+    <section class="panel add-panel" aria-labelledby="add-title">
+      <h2 id="add-title">新增任務</h2>
+      <form id="task-form" class="task-form">
+        <div class="field field-title">
+          <label for="task-title">任務名稱</label>
+          <input id="task-title" name="title" type="text" maxlength="80" required placeholder="例：資料結構作業 3">
+        </div>
+        <div class="field">
+          <label for="task-due">截止日期</label>
+          <input id="task-due" name="due" type="date" required>
+        </div>
+        <div class="field">
+          <label for="task-category">分類</label>
+          <select id="task-category" name="category">
+            <option value="study">課業</option>
+            <option value="exam">考試</option>
+            <option value="personal">個人事項</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary field-submit">新增</button>
+      </form>
+    </section>
+
+    <section class="panel ai-panel" aria-labelledby="ai-title">
+      <h2 id="ai-title">AI 讀書拆解 <span class="badge-ai">生成式 AI</span></h2>
+      <p class="hint">描述你的目標，例如考試日期、範圍、每天能讀多久。AI 會拆成每天的讀書待辦，你確認後再加入清單。</p>
+      <form id="ai-form" class="ai-form">
+        <label for="ai-goal" class="visually-hidden">你的目標</label>
+        <textarea id="ai-goal" name="goal" rows="3" maxlength="300" required
+          placeholder="例：12/24 考微積分期末，範圍第 5～7 章，每天晚上能讀 1 小時"></textarea>
+        <div class="ai-actions">
+          <span class="char-count" id="ai-count">0 / 300</span>
+          <button type="submit" class="btn btn-primary" id="ai-submit">AI 幫我拆解</button>
+        </div>
+      </form>
+      <div id="ai-status" class="ai-status" role="status" aria-live="polite"></div>
+      <div id="ai-result" class="ai-result" hidden>
+        <div class="ai-result-head">
+          <p id="ai-source" class="ai-source"></p>
+        </div>
+        <ul id="ai-list" class="ai-list"></ul>
+        <div class="ai-result-actions">
+          <button type="button" class="btn btn-ghost" id="ai-cancel">取消</button>
+          <button type="button" class="btn btn-primary" id="ai-add">加入勾選的任務</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">任務清單</h2>
+        <div class="filters" role="group" aria-label="依分類篩選">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" class="chip" data-filter="study" aria-pressed="false">課業</button>
+          <button type="button" class="chip" data-filter="exam" aria-pressed="false">考試</button>
+          <button type="button" class="chip" data-filter="personal" aria-pressed="false">個人事項</button>
+        </div>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state" hidden></p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-undo">復原</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">資料只存在你自己的瀏覽器（LocalStorage），不會上傳。AI 拆解時，只會把你輸入的目標文字送給 Gemini。</div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="ai.js"></script>
+</body>
+</html>

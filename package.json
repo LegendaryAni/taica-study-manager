@@ -1,0 +1,12 @@
+{
+  "name": "taica-study-manager",
+  "private": true,
+  "description": "個人學習與待辦事項管理網站，含 AI 讀書拆解",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
